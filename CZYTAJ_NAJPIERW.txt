@@ -1,0 +1,9 @@
+EV app — kod źródłowy iPhone 2.6.0
+
+Archiwum zawiera kod, zasoby graficzne, testy i konfigurację budowania.
+Projekt iPhone 2.6.0 bazuje na przesłanych źródłach 2.3.1. Nowa wersja nie była jeszcze kompilowana w Xcode.
+Kompilacja wymaga macOS/Xcode lub GitHub Actions. Folder .github jest dołączony. Wgraj zawartość ZIP do katalogu głównego repozytorium, a nie sam ZIP.
+
+Starsze pliki opisowe pozostawiono jako dokumentację historyczną; numer bieżącego wydania podano wyżej. MANIFEST-SHA256.json zawiera sumy kontrolne plików źródłowych.
+
+Nowość 2.6.0: 103 ikony domowe, osobny katalog Praca (164), szczegóły w ZMIANY_2.6.0.md.

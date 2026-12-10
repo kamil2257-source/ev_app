@@ -1,0 +1,97 @@
+name: EV app iOS — zbuduj IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      widget_data:
+        description: 'App Groups — wymaga wspólnych uprawnień podpisu Apple. Metoda przez kod jest nieaktywna.'
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Odczytaj numer wydania
+        id: release
+        run: |
+          set -euo pipefail
+          VERSION=$(tr -d '\r\n' < VERSION)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Budowanie EV app iOS $VERSION z rewizji $GITHUB_SHA"
+          python3 scripts/check-source-release.py
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Sprawdź model i zgodność danych
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          swiftc Shared/TaskIcons.swift Shared/HomeTaskHistory.swift Shared/HomeModuleData.swift Shared/FinanceImport.swift Shared/Attachments.swift ELEKTROVOLT/Models.swift ELEKTROVOLT/BackupArchive.swift ELEKTROVOLT/NoteSharing.swift Shared/TaskOrder.swift Shared/IPAddressPlan.swift Shared/PlannerCalendar.swift Shared/WorkHours.swift Shared/EstimateDecimal.swift Shared/WidgetGroupResolver.swift Shared/WidgetData.swift Shared/ReminderLead.swift Shared/MealCatalog.swift Shared/MealPlan.swift Shared/FinancePlan.swift Shared/ExcelReader.swift Shared/CodeScan.swift Shared/SiteMap.swift tests/main.swift -o build/model-tests
+          build/model-tests
+      - name: Zainstaluj generator projektu
+        run: brew install xcodegen
+      - name: Sprawdź ekrany i zapis w symulatorze iPhone
+        run: |
+          set -euo pipefail
+          xcodegen generate --spec project.yml
+          SIMULATOR=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; d=json.load(sys.stdin); print(next(v["udid"] for k,vs in d["devices"].items() if "iOS" in k for v in vs if v["name"].startswith("iPhone") and v.get("isAvailable",False)))')
+          xcodebuild test -project ELEKTROVOLT.xcodeproj -scheme ELEKTROVOLT \
+            -configuration Debug -sdk iphonesimulator -destination "platform=iOS Simulator,id=$SIMULATOR" \
+            -derivedDataPath build-ui -resultBundlePath build-ui-results.xcresult \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="-" 2>&1 | tee build-ui.log
+      - name: Zbuduj aplikację i widżet
+        env:
+          WIDGET_DATA: ${{ inputs.widget_data }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          SPEC=project.yml
+          if [ "$WIDGET_DATA" = true ]; then SPEC=project-data.yml; fi
+          xcodegen generate --spec "$SPEC"
+          VERSION=$(cat VERSION)
+          xcodebuild -project ELEKTROVOLT.xcodeproj -scheme ELEKTROVOLT \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee build-device.log
+      - name: Spakuj IPA
+        run: |
+          set -euo pipefail
+          APP=build/Build/Products/Release-iphoneos/ELEKTROVOLT.app
+          test -d "$APP/PlugIns/ELEKTROVOLTWidget.appex"
+          mkdir -p output/Payload
+          ditto "$APP" output/Payload/ELEKTROVOLT.app
+          VERSION=$(cat VERSION)
+          cd output
+          zip -qry "EV app iOS ${VERSION}.ipa" Payload
+      - name: Sprawdź wersję aplikacji i widżetu w IPA
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-ios-release.py "output/EV app iOS ${RELEASE_VERSION}.ipa" "$RELEASE_VERSION" --revision "$GITHUB_SHA" > output/WYDANIE.json
+          cat output/WYDANIE.json
+          shasum -a 256 "output/EV app iOS ${RELEASE_VERSION}.ipa"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EV app iOS ${{ steps.release.outputs.version }}
+          path: |
+            output/*.ipa
+            output/WYDANIE.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: EV app iOS ${{ steps.release.outputs.version }} - testy
+          path: |
+            build-ui-results.xcresult
+            build-ui.log
+            build-device.log
+          if-no-files-found: ignore
+          retention-days: 7

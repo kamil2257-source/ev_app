@@ -1,0 +1,21 @@
+include:
+  - project.yml
+targets:
+  ELEKTROVOLT:
+    entitlements:
+      path: ELEKTROVOLT/AppGroups.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.pl.elektrovolt.serwis.kamil
+    settings:
+      base:
+        EV_APP_GROUP_ID: group.pl.elektrovolt.serwis.kamil
+  ELEKTROVOLTWidget:
+    entitlements:
+      path: ELEKTROVOLTWidget/AppGroups.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.pl.elektrovolt.serwis.kamil
+    settings:
+      base:
+        EV_APP_GROUP_ID: group.pl.elektrovolt.serwis.kamil

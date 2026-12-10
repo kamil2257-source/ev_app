@@ -1,0 +1,8 @@
+build/
+output/
+*.xcodeproj/
+.DS_Store
+
+build-ui/
+build-ui-results.xcresult/
+__pycache__/

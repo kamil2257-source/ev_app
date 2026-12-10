@@ -1,0 +1,286 @@
+# id|title|group|tabler|sf   (E=Elektryka TC=CCTV i domofony TA=alarm i KD TS=SSP IT=Informatyka RTV=RTV/SAT A=Automatyka S=Serwis)
+tech-001|Rozłącznik izolacyjny|E|circuit-switch-open|lightswitch.off
+tech-002|Bezpiecznik NH|E|box-model-2|rectangle.portrait.on.rectangle.portrait
+tech-003|Wkładka topikowa|E|capsule-horizontal|capsule.portrait
+tech-004|Wyłącznik silnikowy|E|engine|engine.combustion
+tech-005|Stycznik modułowy|E|layout-columns|rectangle.split.3x1
+tech-006|Przekaźnik bistabilny|E|toggle-left|switch.2
+tech-007|Przekaźnik czasowy|E|clock-bolt|bolt.badge.clock
+tech-008|Przekaźnik kontroli faz|E|wave-saw-tool|waveform.path.ecg
+tech-009|Czujnik zaniku fazy|E|bolt-off|bolt.slash
+tech-010|Listwa PE|E|grip-horizontal|circle.grid.3x3
+tech-011|Listwa N|E|separator-horizontal|line.3.horizontal
+tech-012|Szyna wyrównawcza|E|arrows-horizontal|arrow.left.and.right
+tech-013|Uziom pionowy|E|arrow-bar-to-down|arrow.down.to.line
+tech-014|Uziom otokowy|E|circle-dashed|circle.dashed
+tech-015|Złącze kontrolne|E|link|link
+tech-016|Odgromnik|E|cloud-bolt|cloud.bolt
+tech-017|Rozdzielnica budowlana|E|building-cottage|house.lodge
+tech-018|Rozdzielnica SN|E|building-factory-2|building.2
+tech-019|Rozdzielnica nn|E|layout-grid|square.grid.3x3
+tech-020|Przekładnik prądowy|E|circle-dot|smallcircle.filled.circle
+tech-021|Przekładnik napięciowy|E|circles|circle.circle
+tech-022|Bateria kondensatorów|E|circuit-capacitor|square.split.1x2
+tech-023|Kompensacja mocy biernej|E|chart-arcs|chart.pie
+tech-024|Analizator jakości energii|E|chart-line|chart.line.uptrend.xyaxis
+tech-025|Pomiar impedancji pętli|E|refresh|arrow.triangle.2.circlepath
+tech-026|Pomiar rezystancji izolacji|E|shield-half|rectangle.and.hand.point.up.left
+tech-027|Pomiar ciągłości PE|E|route|point.topleft.down.to.point.bottomright.curvepath
+tech-028|Test RCD|E|circuit-pushbutton|button.programmable
+tech-029|Pomiar uziemienia|E|circuit-ground|arrow.down.to.line.compact
+tech-030|Pomiar natężenia światła|E|sun-high|sun.max
+tech-031|Próba napięciowa|E|circuit-voltmeter|gauge.with.dots.needle.67percent
+tech-032|Szynoprzewód|E|minus|minus.rectangle
+tech-033|Koryto kablowe|E|columns-3|rectangle.split.3x1.fill
+tech-034|Drabina kablowa|E|ladder|stairs
+tech-035|Przepust kablowy|E|circle-dotted|circle.dotted
+tech-036|Mufa kablowa|E|cylinder|cylinder
+tech-037|Głowica kablowa|E|tournament|cone
+tech-038|Puszka hermetyczna|E|box|shippingbox
+tech-039|Gniazdo CEE|E|plug-connected|poweroutlet.type.k
+tech-040|Gniazdo UPS|E|plug-connected-x|poweroutlet.type.e
+tech-041|Sterowanie oświetleniem DALI|E|bulb|lightbulb.led
+tech-042|Czujnik zmierzchu|E|sunset-2|sunset
+tech-043|Czujnik obecności|E|user-scan|person.fill.viewfinder
+tech-044|Oprawa ewakuacyjna|E|run|figure.walk.motion
+tech-045|Centralna bateria|E|battery-vertical-charging|bolt.batteryblock
+tech-046|Magazyn energii|E|battery-automotive|minus.plus.batteryblock.stack
+tech-047|Optymalizator PV|E|solar-electricity|sun.max.trianglebadge.exclamationmark
+tech-048|Rozłącznik DC|E|toggle-right|lightswitch.on
+tech-049|Bezpiecznik DC|E|bolt|bolt.square
+tech-050|Test instalacji PV|E|solar-panel-2|sun.horizon
+tech-051|Kamera fisheye|TC|aperture|camera.aperture
+tech-052|Kamera panoramiczna|TC|panorama-horizontal|pano
+tech-053|Kamera obrotowa speed dome|TC|camera-rotate|camera.rotate
+tech-054|Kamera ATEX|TC|camera-exclamation|exclamationmark.triangle
+tech-055|Obiektyw kamery|TC|focus-2|scope
+tech-056|Uchwyt kamery|TC|camera-up|camera.on.rectangle
+tech-057|Zasilacz CCTV|TC|camera-bolt|bolt.circle
+tech-058|Rejestrator XVR|TC|device-floppy|opticaldiscdrive
+tech-059|Monitor podglądu|TC|device-desktop|display
+tech-060|Dekoder wideo|TC|video|video
+tech-061|Serwer VMS|TC|server-cog|server.rack
+tech-062|Analiza obrazu|TC|camera-ai|eye
+tech-063|Licencja VMS|TC|license|doc.badge.gearshape
+tech-064|Test ostrości|TC|focus-centered|camera.metering.center.weighted
+tech-065|Pomiar pola widzenia|TC|angle|angle
+tech-066|Tester CCTV|TC|device-tablet-search|ipad.landscape
+tech-067|Zabezpieczenie PoE|IT|shield-bolt|bolt.shield
+tech-068|Media konwerter|IT|transform|arrow.left.arrow.right.square
+tech-069|Przełącznik przemysłowy|IT|building-factory|building.columns
+tech-070|Przełącznik rdzeniowy|IT|hierarchy-3|point.3.connected.trianglepath.dotted
+tech-071|Przełącznik zarządzalny|IT|adjustments-alt|slider.horizontal.3
+tech-072|Kontroler WLAN|IT|wifi|wifi.circle
+tech-073|Most radiowy|IT|broadcast|dot.radiowaves.left.and.right
+tech-074|Antena kierunkowa|IT|antenna-bars-5|dot.radiowaves.right
+tech-075|Antena dookólna|IT|access-point|antenna.radiowaves.left.and.right.circle
+tech-076|Pomiary Wi-Fi|IT|wifi-2|wifi.exclamationmark
+tech-077|Analizator widma|IT|wave-square|waveform
+tech-078|Certyfikacja LAN|IT|certificate|checkmark.seal
+tech-079|Test ciągłości LAN|IT|switch-horizontal|cable.connector
+tech-080|Gniazdo RJ45|IT|outlet|poweroutlet.type.b.square
+tech-081|Keystone|IT|square-rounded|square.on.square
+tech-082|Patchcord miedziany|IT|line|line.diagonal
+tech-083|Patchcord optyczny|IT|line-dashed|line.diagonal.arrow
+tech-084|Pigtail|IT|arrow-curve-right|arrow.turn.down.right
+tech-085|Kaseta spawów|IT|stack-2|square.stack
+tech-086|Mufa światłowodowa|IT|capsule|capsule
+tech-087|Splitter optyczny|IT|arrows-split-2|arrow.branch
+tech-088|Tłumik optyczny|IT|volume-3|speaker.slash
+tech-089|Miernik mocy optycznej|IT|gauge|gauge.with.needle
+tech-090|Źródło światła FO|IT|flare|light.beacon.max
+tech-091|Lokalizator VFL|IT|pointer|laser.burst
+tech-092|Czyszczenie złączy FO|IT|wash|bubbles.and.sparkles
+tech-093|Przełącznik KVM|IT|keyboard|keyboard
+tech-094|Panel organizacyjny|IT|layout-list|list.bullet.rectangle
+tech-095|Listwa PDU|IT|plug|poweroutlet.strip
+tech-096|Czujnik szafy RACK|IT|temperature|thermometer.medium
+tech-097|Zasilanie redundantne|IT|arrows-double-ne-sw|arrow.up.arrow.down
+tech-098|Serwer NTP|IT|clock-cog|clock.badge.checkmark
+tech-099|Telefon VoIP|IT|phone-call|phone.connection
+tech-100|Centrala IP PBX|IT|phone-calling|phone.arrow.up.right
+tech-101|Czujka kurtynowa|TA|blind|blinds.vertical.closed
+tech-102|Bariera podczerwieni|TA|separator-vertical|line.3.horizontal.decrease
+tech-103|Bariera mikrofalowa|TA|wave-sine|wave.3.right
+tech-104|Czujka sejsmiczna|TA|activity|waveform.path
+tech-105|Czujka zalania|TA|droplet-exclamation|drop.triangle
+tech-106|Czujka dymu alarmowa|TA|alarm-smoke|smoke
+tech-107|Sygnalizator zewnętrzny|TA|speakerphone|megaphone
+tech-108|Manipulator dotykowy|TA|hand-finger|hand.tap
+tech-109|Moduł GSM|TA|device-sim|simcard
+tech-110|Moduł Ethernet alarmu|TA|network|network.badge.shield.half.filled
+tech-111|Radiolinia|TA|radio|radio
+tech-112|Ekspander wejść|TA|arrow-bar-to-right|arrow.right.to.line
+tech-113|Ekspander wyjść|TA|arrow-bar-right|arrow.right.to.line.compact
+tech-114|Zasilacz buforowy|TA|battery-charging-2|battery.100.bolt
+tech-115|Akumulator alarmu|TA|battery-3|battery.75
+tech-116|Test akumulatora|TA|battery-exclamation|minus.plus.batteryblock.exclamationmark
+tech-117|Sabotaż obudowy|TA|hand-stop|hand.raised
+tech-118|Czytnik MIFARE|TA|nfc|wave.3.forward
+tech-119|Czytnik UHF|TA|signal-5g|sensor.tag.radiowaves.forward.fill
+tech-120|Kontroler przejścia|TA|door-enter|door.left.hand.open
+tech-121|Przycisk wyjścia|TA|door-exit|door.right.hand.open
+tech-122|Przycisk awaryjny|TA|urgent|exclamationmark.octagon
+tech-123|Zamek elektromagnetyczny|TA|magnet|rectangle.compress.vertical
+tech-124|Rygiel elektryczny|TA|lock-bolt|lock.rectangle
+tech-125|Kołowrót|TA|rotate-clockwise|arrow.clockwise
+tech-126|Szlaban|TA|barrier-block|road.lanes
+tech-127|Pętla indukcyjna|TA|infinity|infinity
+tech-128|Wideodomofon IP|TC|device-ipad-horizontal-bolt|ipad.landscape.badge.play
+tech-129|Panel wejściowy|TC|bell-ringing|bell.and.waves.left.and.right
+tech-130|Monitor wideodomofonu|TC|device-tablet|ipad
+tech-131|Ręczny ostrzegacz pożarowy|TS|square-rounded-letter-r|r.square
+tech-132|Izolator zwarć|TS|circuit-diode|diamond
+tech-133|Moduł wejścia SSP|TS|square-arrow-right|arrow.right.square
+tech-134|Moduł sterujący SSP|TS|square-arrow-left|arrow.left.square
+tech-135|Moduł monitorujący|TS|eye-check|eye.square
+tech-136|Pętla dozorowa|TS|repeat|repeat
+tech-137|Rezystor końca linii|TS|x-power-y|rectangle.portrait
+tech-138|Czujka płomienia|TS|flame|flame.circle
+tech-139|Sygnalizator optyczny|TS|highlight|light.beacon.min
+tech-140|Sygnalizator głosowy|TS|volume-4|speaker.wave.3
+tech-141|Zasilacz EN54|TS|battery-charging|minus.plus.batteryblock
+tech-142|Sterownik oddymiania|TS|adjustments-horizontal|slider.horizontal.below.rectangle
+tech-143|Okno oddymiające|TS|window|window.vertical.open
+tech-144|Siłownik klapy|TS|arrow-autofit-up|arrow.up.to.line
+tech-145|Trzymacz drzwi|TS|magnet-off|door.sliding.left.hand.open
+tech-146|Przycisk oddymiania|TS|square-rounded-arrow-up|arrow.up.square
+tech-147|Czujnik pogodowy|TS|cloud-rain|cloud.rain
+tech-148|Test aerozolem|TS|spray|aqi.medium
+tech-149|Test termiczny|TS|temperature-plus|thermometer.high
+tech-150|Scenariusz pożarowy|TS|list-details|list.bullet.clipboard
+tech-151|Matryca sterowań|TS|table|tablecells
+tech-152|Próba ewakuacyjna|TS|walk|figure.walk
+tech-153|Głośnik DSO|TS|volume-2|speaker.fill
+tech-154|Wzmacniacz DSO|TS|volume|speaker.wave.2.circle
+tech-155|Mikrofon strażaka|TS|microphone|mic
+tech-156|Sterownik DDC|A|cpu-2|cpu.fill
+tech-157|Moduł wejść analogowych|A|chart-dots|chart.dots.scatter
+tech-158|Moduł wyjść analogowych|A|chart-area-line|chart.xyaxis.line
+tech-159|Przetwornik temperatury|A|temperature-sun|thermometer.sun
+tech-160|Przetwornik ciśnienia|A|gauge-off|gauge.with.dots.needle.33percent
+tech-161|Czujnik różnicy ciśnień|A|arrows-diff|plusminus
+tech-162|Czujnik przepływu|A|arrow-wave-right-up|water.waves
+tech-163|Czujnik CO|A|cloud-fog|carbon.monoxide.cloud
+tech-164|Czujnik CH4|A|flask|flask
+tech-165|Czujnik wilgotności kanałowy|A|droplet-half|humidity
+tech-166|Zawór regulacyjny|A|adjustments|dial.medium
+tech-167|Zawór odcinający|A|circle-off|xmark.circle
+tech-168|Zawór trójdrogowy|A|arrows-split|arrow.3.trianglepath
+tech-169|Siłownik zaworu|A|settings-automation|gearshape.arrow.triangle.2.circlepath
+tech-170|Przemiennik częstotliwości|A|waveform|waveform.circle
+tech-171|Softstart|A|player-play|play.circle
+tech-172|Panel operatorski|A|device-ipad|rectangle.and.pencil.and.ellipsis
+tech-173|Brama protokołów|A|arrows-exchange|arrow.left.arrow.right
+tech-174|Konwerter RS485|A|binary|01.square
+tech-175|Terminator magistrali|A|square-x|xmark.square
+tech-176|Router BACnet|A|router|wifi.router
+tech-177|Zasilacz KNX|A|power|bolt.horizontal
+tech-178|Aktor KNX|A|switch-3|switch.programmable
+tech-179|Interfejs DALI|A|bulb-off|lightbulb.2
+tech-180|Licznik M-Bus|A|numbers|number.square
+tech-181|Ciepłomierz|A|temperature-minus|thermometer.and.liquid.waves
+tech-182|Wodomierz impulsowy|A|droplet|drop.circle
+tech-183|Stacja pogodowa|A|sun-wind|cloud.sun
+tech-184|Krzywa grzewcza|A|chart-arrows|chart.line.downtrend.xyaxis
+tech-185|Harmonogram BMS|A|calendar-time|calendar.badge.clock
+tech-186|Alarm BMS|A|alert-octagon|exclamationmark.octagon.fill
+tech-187|Trend BMS|A|trending-up|chart.line.uptrend.xyaxis.circle
+tech-188|Test punktów IO|A|list-check|checklist
+tech-189|Test komunikacji|A|message-2-check|bubble.left.and.bubble.right
+tech-190|Rozruch instalacji|A|rocket|power
+x-res|Rezystor|E|circuit-resistor|rectangle.split.1x2
+x-cap|Kondensator|E|circuit-capacitor-polarized|square.split.2x1
+x-diode|Dioda / prostownik|E|circuit-diode-zener|arrowtriangle.right
+x-coil|Cewka / dławik|E|circuit-inductor|tornado
+x-changeover|Przełącznik 1-0-2|E|circuit-changeover|arrow.triangle.swap
+x-ammeter|Pomiar prądu|E|circuit-ammeter|a.circle
+x-motor-circuit|Silnik — obwód zasilania|E|circuit-motor|m.circle
+x-bulb-circuit|Obwód oświetlenia|E|circuit-bulb|lightbulb.circle
+x-cell|Ogniwo / bateria|E|circuit-cell|battery.25
+x-lamp-street|Oświetlenie zewnętrzne|E|lamp-2|light.overhead.right
+x-led-strip|Taśma LED|E|line-dotted|light.strip.2
+x-downlight|Oprawa wpuszczana|E|lamp|light.recessed
+x-switch-light|Łącznik oświetlenia|E|switch|lightswitch.on.square
+x-socket-strip|Przedłużacz / listwa|E|plug-x|poweroutlet.strip.fill
+x-socket-2|Gniazdo podwójne|E|plug-off|poweroutlet.type.f.square
+x-ground-digital|Uziemienie funkcjonalne|E|circuit-ground-digital|arrow.down.to.line.alt
+x-heater|Ogrzewanie elektryczne|E|waves-electricity|heater.vertical
+x-boiler|Bojler / podgrzewacz|E|bath|bathtub
+x-air-con|Klimatyzacja|E|air-conditioning|air.conditioner.horizontal
+x-substation|Stacja transformatorowa|E|building-broadcast-tower|bolt.horizontal.circle
+x-cable-pull|Przeciąganie kabli|E|arrow-right-tail|arrow.forward
+x-trench|Wykop / kabel ziemny|E|shovel|arrow.down.square
+x-label|Opis obwodów / etykiety|E|tag|tag
+x-crimp|Zaciskanie końcówek|E|tool|wrench.adjustable
+x-thermo-cam|Termowizja rozdzielnicy|E|temperature-celsius|camera.metering.matrix
+x-protocol|Protokół pomiarów|E|file-certificate|doc.text.magnifyingglass
+x-rtv-tv|Telewizor|RTV|device-tv|tv
+x-rtv-antenna|Antena DVB-T / naziemna|RTV|antenna|antenna.radiowaves.left.and.right
+x-rtv-sat|Konwerter LNB|RTV|satellite|dot.radiowaves.up.forward
+x-rtv-multiswitch|Multiswitch|RTV|arrows-shuffle|arrow.triangle.branch
+x-rtv-amp|Wzmacniacz antenowy|RTV|antenna-bars-3|chart.bar
+x-rtv-combiner|Zwrotnica / sumator|RTV|arrows-join|arrow.triangle.pull
+x-rtv-outlet|Gniazdo RTV-SAT|RTV|dashboard|poweroutlet.type.c.square
+x-rtv-coax|Kabel koncentryczny|RTV|circles-relation|cable.coaxial
+x-rtv-meter|Miernik sygnału SAT|RTV|chart-donut|gauge.with.dots.needle.50percent
+x-rtv-align|Ustawienie anteny|RTV|compass|location.north.line
+x-rtv-decoder|Dekoder / tuner|RTV|device-tv-old|tv.and.mediabox
+x-rtv-remote|Pilot / sterowanie|RTV|device-remote|appletvremote.gen4
+x-rtv-soundbar|Kino domowe / soundbar|RTV|device-speaker|hifispeaker.2
+x-rtv-projector|Projektor|RTV|device-projector|videoprojector
+x-rtv-mount|Uchwyt / montaż TV|RTV|layout-board|rectangle.on.rectangle
+x-rtv-iptv|IPTV / telewizja kablowa|RTV|cell-signal-5|tv.badge.wifi
+x-rtv-radio|Radio FM / DAB+|RTV|radio-off|radio.fill
+x-rtv-tuning|Strojenie kanałów|RTV|list-numbers|list.number
+x-rtv-mast|Maszt antenowy|RTV|building-lighthouse|antenna.radiowaves.left.and.right.circle.fill
+x-rtv-ground|Uziemienie anteny|RTV|anchor|arrow.down.circle
+x-rtv-hdmi|HDMI / przesył obrazu|RTV|arrows-right-left|cable.connector.horizontal
+x-rtv-optical|Instalacja SAT światłowodowa|RTV|satellite-off|sparkles
+x-rtv-intercom-tv|Obraz z domofonu na TV|RTV|device-screen|tv.inset.filled
+x-it-pc|Komputer PC|IT|device-desktop-cog|desktopcomputer
+x-it-printer|Drukarka|IT|printer|printer
+x-it-scanner|Skaner dokumentów|IT|scan|scanner
+x-it-phone|Smartfon|IT|device-mobile|iphone
+x-it-tablet|Tablet|IT|device-tablet-cog|ipad.and.iphone
+x-it-os|Instalacja systemu|IT|app-window|macwindow
+x-it-backup|Kopia zapasowa|IT|database-export|externaldrive.badge.timemachine
+x-it-db|Baza danych|IT|database|cylinder.split.1x2
+x-it-cloud|Chmura / Microsoft 365|IT|cloud-computing|icloud
+x-it-av|Antywirus / zabezpieczenia|IT|shield-check|checkmark.shield
+x-it-user|Konto użytkownika|IT|user-cog|person.badge.key
+x-it-password|Hasła i dostęp|IT|password|key.horizontal
+x-it-mail|Poczta e-mail|IT|mail-cog|envelope.badge
+x-it-ram|Pamięć RAM|IT|cpu|memorychip
+x-it-disk|Dysk SSD / HDD|IT|database-cog|internaldrive
+x-it-usb|Pendrive / USB|IT|usb|externaldrive.connected.to.line.below
+x-it-display|Monitor komputerowy|IT|device-desktop-analytics|display.2
+x-it-service|Serwis komputera|IT|device-laptop|laptopcomputer.and.arrow.down
+x-it-recovery|Odzyskiwanie danych|IT|restore|arrow.counterclockwise.circle
+x-it-code|Skrypty / programowanie|IT|code|chevron.left.forwardslash.chevron.right
+x-it-terminal|Konsola / terminal|IT|terminal-2|apple.terminal
+x-it-ups|UPS komputera|IT|battery-4|minus.plus.batteryblock.fill
+x-it-webcam|Kamera internetowa|IT|device-computer-camera|web.camera
+x-it-headset|Słuchawki / headset|IT|headset|headphones
+x-it-remote|Zdalna pomoc|IT|screen-share|rectangle.on.rectangle.angled
+x-it-domain|Domena / DNS|IT|world-www|globe
+x-it-smart|Inteligentny dom|IT|home-signal|homekit
+x-it-qr|Kody QR / etykiety|IT|qrcode|qrcode
+x-tc-amp|Wzmacniacz nagłośnienia|TC|chart-histogram|speaker.wave.2
+x-tc-mic|Mikrofon / pulpit|TC|microphone-2|mic.circle
+x-tc-call|System przywoławczy|TC|bell-ringing-2|bell.badge
+x-tc-clock|Zegary systemowe|TC|clock-hour-3|clock.circle
+x-tc-gate-intercom|Domofon furtki|TC|door|door.left.hand.closed
+x-tc-cam-solar|Kamera z panelem PV|TC|camera-spark|sun.and.horizon
+x-tc-cam-4g|Kamera 4G / LTE|TC|camera-share|antenna.radiowaves.left.and.right.slash
+x-ta-wireless|Czujka bezprzewodowa|TA|wifi-1|sensor
+x-ta-remote|Pilot alarmu|TA|remote-control|key.radiowaves.forward
+x-ta-app|Aplikacja alarmu|TA|device-mobile-bolt|iphone.radiowaves.left.and.right
+x-ta-fog|Wytwornica mgły|TA|cloud-snow|cloud.fog
+x-ta-cam-alarm|Weryfikacja wideo alarmu|TA|camera-check|video.badge.checkmark
+x-ta-keypad-code|Zamek szyfrowy|TA|grid-dots|circle.grid.3x3.fill
+x-ta-wicket|Furtka / zamek furtki|TA|fence|door.garage.closed
+x-ts-hydrant-test|Pomiar hydrantów|TS|fire-hydrant|drop.degreesign
+x-ts-extinguish|Gaszenie gazem|TS|fire-extinguisher|aqi.high
+x-ts-plan|Plany ewakuacyjne|TS|map|map
+x-ts-truck|Monitoring PSP|TS|firetruck|car.side

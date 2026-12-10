@@ -1,0 +1,9 @@
+# EV app — zmiany robocze po 2.3.0
+
+Paleta 5A: Dom #4D7FE0, Praca #31956B. Nowe przezroczyste zasoby logo, ikony Windows/iOS, nagłówki, widgety i monochromatyczny znak w PDF. Barlow Semi Condensed pozostaje.
+
+Formularz Windows: pojedynczy obszar przewijania, stopka poza nim, zawijanie tekstu. Checklista od razu widoczna w edytorze; punkty można zmieniać także w wykonanym zadaniu. Dokumenty, zdjęcia i filmy jako oryginalne załączniki dostępne w zadaniach i folderach. Brak sztucznych limitów liczby/rozmiaru załączników; obowiązują wolne miejsce i ograniczenia usług. Import zdjęć do podglądu nadal optymalizuje JPEG; „Dodaj pliki” zachowuje oryginał.
+
+Backup: co 7 dni od ostatniej udanej kopii, zachowuje 7 kopii osobno dla każdego urządzenia, nie usuwa cudzych kopii. Zawiera dane i pliki, bez instalatorów. Windows wymaga wskazania lokalnego folderu EV_app synchronizowanego klientem Dysku Google; sprawdza termin po uruchomieniu i co godzinę w działającej aplikacji. Nieobecny dysk powoduje ponowienie zamiast zapisu w błędne miejsce. iPhone używa wskazanego folderu dostawcy Plików i sprawdza termin przy uruchomieniu/aktywacji. Nie jest to bezpośrednia integracja OAuth z Google Drive; jeśli dostawca Google nie udostępnia wyboru folderu, pozostaje ręczny eksport do Drive. Nie gwarantuje backupu przy wyłączonej aplikacji ani potwierdzenia przesłania pliku do chmury. Folder na urządzeniu nie został jeszcze wskazany.
+
+Weryfikacja: testy Node obejmują 7-kopiową retencję, ponawianie błędu i odtworzenie załączników; kontrola przeglądarkowa 900x620 obejmuje widoczność Zapisz, brak poziomego obcięcia oraz zapis checklisty i pliku. Źródła Swift sprawdzono składniowo i testami źródłowymi, bez kompilacji Xcode i testu na iPhonie. Nie utworzono nowego instalatora ani IPA; istniejące paczki 2.3.0 nie zawierają tych zmian.
