@@ -184,7 +184,7 @@ print("PASS: adresacja wielu urządzeń, osobne udostępnianie, kopia i zgodnoś
 var iconTask = Record(); iconTask.title = "CCTV"; iconTask.workspace = .home; iconTask.iconID = "camera"
 let iconRestored = try JSONDecoder().decode(Record.self, from: JSONEncoder().encode(iconTask))
 require(iconRestored.iconID == "camera" && iconRestored.displayIcon == "video.fill", "Ikona musi przetrwać zapis")
-require(TaskIcons.options.count == 419 && Set(TaskIcons.options.map(\.id)).count == 419, "Katalog 419 unikatowych ikon (z uniwersalną)")
+require(TaskIcons.options.count == 514 && Set(TaskIcons.options.map(\.id)).count == 514, "Katalog 514 unikatowych ikon (z uniwersalną)")
 var noIcon = try JSONSerialization.jsonObject(with: JSONEncoder().encode(iconTask)) as! [String: Any]; noIcon.removeValue(forKey: "iconID")
 let legacyIcon = try JSONDecoder().decode(Record.self, from: JSONSerialization.data(withJSONObject: noIcon))
 require(legacyIcon.iconID == nil, "Stary rekord nie wymaga ikony")
@@ -195,8 +195,8 @@ iconTask.done = false
 require(HomeTaskHistory.records([iconTask, duplicate]).isEmpty, "Ponownie otwarte zadanie wraca do aktywnych")
 print("PASS: ikony, zgodność wsteczna, historia domowa, widżet")
 
-require(TaskIcons.options.filter { TaskIcons.pickerGroup(id: $0.id, workspace: .home, selected: nil) != nil }.count == 104, "Katalog domowy")
-require(TaskIcons.options.filter { TaskIcons.pickerGroup(id: $0.id, workspace: .work, selected: nil) != nil }.count == 355, "Katalog pracy")
+require(TaskIcons.options.filter { TaskIcons.pickerGroup(id: $0.id, workspace: .home, selected: nil) != nil }.count == 83, "Katalog domowy (bez ikon pracy)")
+require(TaskIcons.options.filter { TaskIcons.pickerGroup(id: $0.id, workspace: .work, selected: nil) != nil }.count == 450, "Katalog pracy")
 require(TaskIcons.pickerGroup(id: "pwp", workspace: .home, selected: nil) == nil && TaskIcons.pickerGroup(id: "pwp", workspace: .home, selected: "pwp") == "Dotychczasowa ikona", "Zachowanie starej ikony")
 require(TaskIcons.pickerGroup(id: "home-laundry", workspace: .work, selected: nil) == nil, "Ikony domowe poza pracą")
 print("PASS: oddzielne katalogi Dom i Praca")
