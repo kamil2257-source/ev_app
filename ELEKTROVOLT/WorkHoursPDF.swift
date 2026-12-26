@@ -13,7 +13,7 @@ enum WorkHoursPDF {
 
     struct Day { let index: Int; let weekday: Int; let entry: WorkHours? }
 
-    static func make(records: [Record], year: Int, month: Int) throws -> URL {
+    static func make(records: [Record], year: Int, month: Int, photoURLs: [URL] = []) throws -> URL {
         let count = WorkHours.count(year: year, month: month)
         guard count > 0 else { throw CocoaError(.coderInvalidValue) }
         let keys = (1...count).map { WorkHours.key(year: year, month: month, day: $0) }
@@ -24,13 +24,22 @@ enum WorkHoursPDF {
         let formatter = DateFormatter(); formatter.locale = Locale(identifier: "pl_PL"); formatter.calendar = WorkHours.calendar; formatter.timeZone = WorkHours.calendar.timeZone; formatter.dateFormat = "LLLL yyyy"
         let title = formatter.string(from: WorkHours.date(keys[0])!).capitalized
         let note = WorkMonthNote.text(records, year: year, month: month).trimmingCharacters(in: .whitespacesAndNewlines)
+        // Zdjęcia notatki miesiąca: zmniejszone do 1200 px — ostre w 1/6 strony A4, mały plik PDF.
+        let photos: [UIImage] = photoURLs.compactMap { url in
+            guard let image = UIImage(contentsOfFile: url.path) else { return nil }
+            let scale = min(1, 1200 / max(image.size.width, image.size.height))
+            let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+            let format = UIGraphicsImageRendererFormat(); format.scale = 1
+            let reduced = UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+            return reduced.jpegData(compressionQuality: 0.82).flatMap(UIImage.init(data:))
+        }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("Godziny_pracy_\(year)_\(String(format: "%02d", month)).pdf")
         let page = CGRect(x: 0, y: 0, width: 595.28, height: 841.89)
         let margin: CGFloat = 40, contentWidth = page.width - 2 * margin, available = page.height - margin - 52
         // Dopasowanie: im mniejsza skala, tym szersza kolumna opisu (mniej zawijania) — kilka przybliżeń.
         var scale: CGFloat = 1
         for _ in 0..<6 {
-            let height = monthPage(days: days, title: title, hasNote: !note.isEmpty, width: contentWidth / scale, draw: false)
+            let height = monthPage(days: days, title: title, hasNote: !note.isEmpty || !photos.isEmpty, width: contentWidth / scale, draw: false)
             if height * scale <= available { break }
             scale = max(0.5, scale * available / height * 0.99)
         }
@@ -38,18 +47,20 @@ enum WorkHoursPDF {
             ctx.beginPage()
             let g = ctx.cgContext
             g.saveGState(); g.translateBy(x: margin, y: margin); g.scaleBy(x: scale, y: scale)
-            _ = monthPage(days: days, title: title, hasNote: !note.isEmpty, width: contentWidth / scale, draw: true)
+            _ = monthPage(days: days, title: title, hasNote: !note.isEmpty || !photos.isEmpty, width: contentWidth / scale, draw: true)
             g.restoreGState()
             footer(1, page: page)
-            guard !note.isEmpty else { return }
+            var pageNumber = 1
+            if !note.isEmpty {
             ctx.beginPage()
+            pageNumber = 2
             footer(2, page: page)
             g.saveGState(); g.translateBy(x: margin, y: margin)
             var y = header("Notatki do miesiąca", title, width: contentWidth, draw: true)
             let attrs = attributes(10.5, color: ink)
             let pageBottom = page.height - margin - 40
             // Długa notatka: kolejne strony.
-            var remaining = note, pageNumber = 2
+            var remaining = note
             while !remaining.isEmpty {
                 let fit = fitting(remaining, width: contentWidth - 24, height: pageBottom - y - 24, attrs: attrs)
                 let h = height(fit, contentWidth - 24, attrs)
@@ -59,6 +70,29 @@ enum WorkHoursPDF {
                 if !remaining.isEmpty { g.restoreGState(); ctx.beginPage(); pageNumber += 1; footer(pageNumber, page: page); g.saveGState(); g.translateBy(x: margin, y: margin); y = 0 }
             }
             g.restoreGState()
+            }
+            // Zdjęcia: po 6 na stronie (2 kolumny × 3 rzędy), proporcje zachowane, numer w rogu.
+            var index = 0
+            while index < photos.count {
+                ctx.beginPage(); pageNumber += 1; footer(pageNumber, page: page)
+                g.saveGState(); g.translateBy(x: margin, y: margin)
+                let last = min(index + 6, photos.count)
+                let top = header("Zdjęcia do miesiąca", title + " · \(index + 1)–\(last) z \(photos.count)", width: contentWidth, draw: true) + 4
+                let gap: CGFloat = 10, cellW = (contentWidth - gap) / 2, cellH = (page.height - 2 * margin - 40 - top - 2 * gap) / 3
+                for k in 0..<(last - index) {
+                    let image = photos[index + k]
+                    let cell = CGRect(x: CGFloat(k % 2) * (cellW + gap), y: top + CGFloat(k / 2) * (cellH + gap), width: cellW, height: cellH)
+                    let frame = UIBezierPath(roundedRect: cell, cornerRadius: 4)
+                    UIColor(red: 0.97, green: 0.98, blue: 0.98, alpha: 1).setFill(); frame.fill()
+                    let s = min(cell.width / image.size.width, cell.height / image.size.height)
+                    let size = CGSize(width: image.size.width * s, height: image.size.height * s)
+                    image.draw(in: CGRect(x: cell.midX - size.width / 2, y: cell.midY - size.height / 2, width: size.width, height: size.height))
+                    line.setStroke(); frame.lineWidth = 0.6; frame.stroke()
+                    ("\(index + k + 1)" as NSString).draw(at: CGPoint(x: cell.minX + 5, y: cell.minY + 4), withAttributes: attributes(7.5, bold: true, color: muted))
+                }
+                g.restoreGState()
+                index = last
+            }
         }
         return url
     }
@@ -136,7 +170,7 @@ enum WorkHoursPDF {
         }
         _ = row(["", "", "Suma godzin w miesiącu", WorkHours.format(total)], note: "", fill: UIColor(red: 0.96, green: 0.97, blue: 0.98, alpha: 1), bold: true)
         y += 6
-        let legend = "U = urlop, L4 = chorobowe. Suma obejmuje godziny do rozliczenia, w tym wpisane godziny urlopu." + (hasNote ? " Notatki do miesiąca — strona 2." : "")
+        let legend = "U = urlop, L4 = chorobowe. Suma obejmuje godziny do rozliczenia, w tym wpisane godziny urlopu." + (hasNote ? " Notatki i zdjęcia do miesiąca — na kolejnych stronach." : "")
         if draw { (legend as NSString).draw(with: CGRect(x: 0, y: y, width: width, height: 24), options: [.usesLineFragmentOrigin], attributes: attributes(7.8, color: muted), context: nil) }
         y += height(legend, width, attributes(7.8)) + 30
         if draw {

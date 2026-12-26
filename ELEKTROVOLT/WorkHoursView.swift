@@ -1,4 +1,5 @@
 import SwiftUI
+import PhotosUI
 
 struct WorkHoursView: View {
     @EnvironmentObject private var store: Store
@@ -8,6 +9,9 @@ struct WorkHoursView: View {
     @State private var share: SharedFile?
     @State private var monthNote = ""
     @FocusState private var noteFocused: Bool
+    @State private var pickedPhotos: [PhotosPickerItem] = []
+    @State private var photoError: String?
+    private var monthPhotos: [String] { store.record(WorkMonthNote.id(year: year, month: month))?.photoIDs ?? [] }
     private let months = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"]
     private var days: [String] { (1...max(1, WorkHours.count(year: year, month: month))).map { WorkHours.key(year: year, month: month, day: $0) } }
     private var total: Int { days.reduce(0) { $0 + (WorkHours.records(store.records, day: $1).first?.workHours?.minutes ?? 0) } }
@@ -37,6 +41,26 @@ struct WorkHoursView: View {
                 Button { saveMonthNote(announce: true) } label: { Label("Zapisz notatkę", systemImage: "checkmark.circle") }
                     .disabled(monthNote.trimmingCharacters(in: .whitespacesAndNewlines) == WorkMonthNote.text(store.records, year: year, month: month).trimmingCharacters(in: .whitespacesAndNewlines))
             } header: { Text("Notatki do miesiąca") } footer: { Text("Notatka trafia na koniec PDF z godzinami i synchronizuje się z wersją Windows.") }
+            Section {
+                if !monthPhotos.isEmpty {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 8) {
+                        ForEach(monthPhotos, id: \.self) { name in
+                            ZStack(alignment: .topTrailing) {
+                                Color.clear.aspectRatio(4/3, contentMode: .fit)
+                                    .overlay { if let image = UIImage(contentsOfFile: store.photoURL(name).path) { Image(uiImage: image).resizable().scaledToFill() } }
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                                Button(role: .destructive) { removePhoto(name) } label: {
+                                    Image(systemName: "trash").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white).padding(7).background(Circle().fill(.black.opacity(0.6)))
+                                }.buttonStyle(.plain).padding(4).accessibilityLabel("Usuń zdjęcie")
+                            }
+                        }
+                    }.padding(.vertical, 4)
+                }
+                PhotosPicker(selection: $pickedPhotos, maxSelectionCount: nil, matching: .images) {
+                    Label("Dodaj zdjęcia", systemImage: "photo.badge.plus")
+                }.accessibilityIdentifier("hours-photo-add")
+                if let photoError { Text(photoError).font(BrandFont.caption).foregroundStyle(.red) }
+            } header: { Text("Zdjęcia do miesiąca" + (monthPhotos.isEmpty ? "" : " · \(monthPhotos.count)")) } footer: { Text("Zdjęcia trafiają do PDF z godzinami, po 6 na stronie, i synchronizują się z wersją Windows.") }
             let conflicts = days.flatMap { Array(WorkHours.records(store.records, day: $0).dropFirst()) }
             if !conflicts.isEmpty { Section("Sprzeczne wpisy — sprawdź kopie") {
                 Text("Ten sam dzień zmieniono na obu urządzeniach. Zachowano kopię. Sprawdź wpisy, usuń niepotrzebne kopie, a następnie wyeksportuj PDF.").font(BrandFont.footnote)
@@ -51,13 +75,35 @@ struct WorkHoursView: View {
             .onChange(of: month) { _, _ in loadMonthNote() }
             .onChange(of: year) { _, _ in loadMonthNote() }
             .onChange(of: noteFocused) { _, focused in if !focused { saveMonthNote(announce: false) } }
+            .onChange(of: pickedPhotos) { _, items in
+                guard !items.isEmpty else { return }
+                Task { await addPhotos(items); pickedPhotos = [] }
+            }
     }
+    /// Zapisuje zdjęcia w rekordzie notatki miesiąca (tworzy go, jeśli nie ma jeszcze tekstu).
+    private func updateMonthPhotos(_ change: ([String]) -> [String]) {
+        let existing = store.record(WorkMonthNote.id(year: year, month: month))
+        var updated = WorkMonthNote.record(existing: existing, year: year, month: month, monthName: months[month - 1], text: monthNote.trimmingCharacters(in: .whitespacesAndNewlines))
+        updated.photoIDs = change(existing?.photoIDs ?? [])
+        if let existing { _ = store.saveEdited(updated, original: existing) } else { _ = store.save(updated) }
+    }
+    private func addPhotos(_ items: [PhotosPickerItem]) async {
+        var names: [String] = []
+        for item in items {
+            do {
+                guard let data = try await item.loadTransferable(type: Data.self) else { continue }
+                names.append(try autoreleasepool { try store.addPhoto(data) })
+            } catch { photoError = "Nie udało się dodać zdjęcia: " + error.localizedDescription }
+        }
+        if !names.isEmpty { photoError = nil; updateMonthPhotos { $0 + names } }
+    }
+    private func removePhoto(_ name: String) { updateMonthPhotos { $0.filter { $0 != name } } }
     private func loadMonthNote() { monthNote = WorkMonthNote.text(store.records, year: year, month: month) }
     private func saveMonthNote(announce: Bool) {
         let text = monthNote.trimmingCharacters(in: .whitespacesAndNewlines)
         let existing = store.record(WorkMonthNote.id(year: year, month: month))
         guard text != (existing?.notes ?? "").trimmingCharacters(in: .whitespacesAndNewlines) else { return }
-        if text.isEmpty, let existing { store.delete(existing); return }
+        if text.isEmpty, let existing, existing.photoIDs.isEmpty { store.delete(existing); return }
         let updated = WorkMonthNote.record(existing: existing, year: year, month: month, monthName: months[month - 1], text: text)
         if let existing { _ = store.saveEdited(updated, original: existing) } else { _ = store.save(updated) }
         if announce { noteFocused = false }
@@ -84,7 +130,7 @@ struct WorkHoursView: View {
     private func export() {
         saveMonthNote(announce: false)
         guard !days.contains(where: { WorkHours.records(store.records, day: $0).count > 1 }) else { store.error = "Najpierw rozstrzygnij sprzeczne wpisy godzin."; return }
-        do { share = SharedFile(url: try WorkHoursPDF.make(records: store.records, year: year, month: month)) }
+        do { share = SharedFile(url: try WorkHoursPDF.make(records: store.records, year: year, month: month, photoURLs: monthPhotos.map { store.photoURL($0) })) }
         catch { store.error = error.localizedDescription }
     }
 }

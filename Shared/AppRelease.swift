@@ -1,7 +1,7 @@
 import Foundation
 
 enum AppRelease {
-    static let sourceVersion = "3.3.0"
+    static let sourceVersion = "3.4.0"
     static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? sourceVersion }
     static var name: String { "EV app iOS " + version }
     static let uiTestSessionID = UUID(uuidString: ProcessInfo.processInfo.environment["EV_UI_TEST_ID"] ?? "") ?? UUID()
