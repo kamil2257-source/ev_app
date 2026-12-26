@@ -43,7 +43,7 @@ enum WorkHoursPDF {
             if height * scale <= available { break }
             scale = max(0.5, scale * available / height * 0.99)
         }
-        try UIGraphicsPDFRenderer(bounds: page).writePDF(to: url) { ctx in
+        try UIGraphicsPDFRenderer(bounds: page).writePDF(to: url) { (ctx: UIGraphicsPDFRendererContext) in
             ctx.beginPage()
             let g = ctx.cgContext
             g.saveGState(); g.translateBy(x: margin, y: margin); g.scaleBy(x: scale, y: scale)
@@ -71,32 +71,46 @@ enum WorkHoursPDF {
             }
             g.restoreGState()
             }
-            // Zdjęcia: po 6 na stronie (2 kolumny × 3 rzędy), proporcje zachowane, numer w rogu.
-            var index = 0
-            while index < photos.count {
-                ctx.beginPage(); pageNumber += 1; footer(pageNumber, page: page)
-                g.saveGState(); g.translateBy(x: margin, y: margin)
-                let last = min(index + 6, photos.count)
-                let top = header("Zdjęcia do miesiąca", title + " · \(index + 1)–\(last) z \(photos.count)", width: contentWidth, draw: true) + 4
-                let gap: CGFloat = 10, cellW = (contentWidth - gap) / 2, cellH = (page.height - 2 * margin - 40 - top - 2 * gap) / 3
-                for k in 0..<(last - index) {
-                    let image = photos[index + k]
-                    let cell = CGRect(x: CGFloat(k % 2) * (cellW + gap), y: top + CGFloat(k / 2) * (cellH + gap), width: cellW, height: cellH)
-                    let frame = UIBezierPath(roundedRect: cell, cornerRadius: 4)
-                    UIColor(red: 0.97, green: 0.98, blue: 0.98, alpha: 1).setFill(); frame.fill()
-                    let s = min(cell.width / image.size.width, cell.height / image.size.height)
-                    let size = CGSize(width: image.size.width * s, height: image.size.height * s)
-                    image.draw(in: CGRect(x: cell.midX - size.width / 2, y: cell.midY - size.height / 2, width: size.width, height: size.height))
-                    line.setStroke(); frame.lineWidth = 0.6; frame.stroke()
-                    ("\(index + k + 1)" as NSString).draw(at: CGPoint(x: cell.minX + 5, y: cell.minY + 4), withAttributes: attributes(7.5, bold: true, color: muted))
-                }
-                g.restoreGState()
-                index = last
-            }
+            pageNumber = photoPages(ctx, photos: photos, title: title, page: page, margin: margin, contentWidth: contentWidth, lastPage: pageNumber)
         }
         return url
     }
 
+    /// Zdjęcia: po 6 na stronie (2 kolumny × 3 rzędy), proporcje zachowane, numer w rogu. Zwraca numer ostatniej strony.
+    private static func photoPages(_ ctx: UIGraphicsPDFRendererContext, photos: [UIImage], title: String, page: CGRect, margin: CGFloat, contentWidth: CGFloat, lastPage: Int) -> Int {
+        let g = ctx.cgContext
+        var pageNumber = lastPage
+        var index = 0
+        while index < photos.count {
+            ctx.beginPage(); pageNumber += 1; footer(pageNumber, page: page)
+            g.saveGState(); g.translateBy(x: margin, y: margin)
+            let last = min(index + 6, photos.count)
+            let subtitle = title + " · \(index + 1)–\(last) z \(photos.count)"
+            let top: CGFloat = header("Zdjęcia do miesiąca", subtitle, width: contentWidth, draw: true) + 4
+            let gap: CGFloat = 10
+            let cellW: CGFloat = (contentWidth - gap) / 2
+            let free: CGFloat = page.height - 2 * margin - 40 - top - 2 * gap
+            let cellH: CGFloat = free / 3
+            for k in 0..<(last - index) {
+                drawPhoto(photos[index + k], number: index + k + 1, column: k % 2, row: k / 2, top: top, cell: CGSize(width: cellW, height: cellH), gap: gap)
+            }
+            g.restoreGState()
+            index = last
+        }
+        return pageNumber
+    }
+    private static func drawPhoto(_ image: UIImage, number: Int, column: Int, row: Int, top: CGFloat, cell size: CGSize, gap: CGFloat) {
+        let x: CGFloat = CGFloat(column) * (size.width + gap)
+        let y: CGFloat = top + CGFloat(row) * (size.height + gap)
+        let cell = CGRect(x: x, y: y, width: size.width, height: size.height)
+        let frame = UIBezierPath(roundedRect: cell, cornerRadius: 4)
+        UIColor(red: 0.97, green: 0.98, blue: 0.98, alpha: 1).setFill(); frame.fill()
+        let s: CGFloat = min(cell.width / image.size.width, cell.height / image.size.height)
+        let w: CGFloat = image.size.width * s, h: CGFloat = image.size.height * s
+        image.draw(in: CGRect(x: cell.midX - w / 2, y: cell.midY - h / 2, width: w, height: h))
+        line.setStroke(); frame.lineWidth = 0.6; frame.stroke()
+        (String(number) as NSString).draw(at: CGPoint(x: cell.minX + 5, y: cell.minY + 4), withAttributes: attributes(7.5, bold: true, color: muted))
+    }
     private static func attributes(_ size: CGFloat, bold: Bool = false, color: UIColor = ink, align: NSTextAlignment = .left) -> [NSAttributedString.Key: Any] {
         let p = NSMutableParagraphStyle(); p.alignment = align; p.lineBreakMode = .byWordWrapping
         return [.font: bold ? BrandFont.bold(size) : BrandFont.regular(size), .foregroundColor: color, .paragraphStyle: p]
